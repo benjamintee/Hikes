@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Epping Forest Hike — May 2026</title>
+
+  <!-- Mapbox -->
+  <link href="https://api.mapbox.com/mapbox-gl-js/v3.3.0/mapbox-gl.css" rel="stylesheet" />
+  <script src="https://api.mapbox.com/mapbox-gl-js/v3.3.0/mapbox-gl.js"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --forest:  #1e3a0f;
+      --moss:    #3d6b27;
+      --leaf:    #5a9940;
+      --gold:    #c9a94f;
+      --cream:   #f4f0e8;
+      --sand:    #e0d6c2;
+      --mist:    #8fa898;
+      --dark:    #111a0d;
+      --white:   #ffffff;
+      --f-sans:  'Inter', system-ui, sans-serif;
+      --f-body:  'Roboto', system-ui, sans-serif;
+      --f-mono:  'Roboto Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--f-body);
+      font-weight: 300;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1rem, 4vw, 2.5rem);
+      background: rgba(17, 26, 13, 0.9);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .nav-logo {
+      font-family: var(--f-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cream);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.6rem;
+    }
+
+    .nav-links a {
+      font-family: var(--f-sans);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(244,240,232,0.55);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    @media (max-width: 540px) { .nav-links { display: none; } }
+
+    section { min-height: 100svh; scroll-margin-top: 52px; }
+
+    /* ══════════════════════
+       PAGE 1 — HERO
+    ══════════════════════ */
+    #page1 {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=1800&q=85');
+      background-size: cover;
+      background-position: center 35%;
+    }
+
+    .hero-mask {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(8,15,4,0.25) 0%,
+        rgba(8,15,4,0.50) 35%,
+        rgba(8,15,4,0.80) 65%,
+        rgba(8,15,4,0.97) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 clamp(1.5rem, 6vw, 4rem) clamp(2.5rem, 7vw, 4rem);
+      padding-top: calc(52px + 4rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1.3rem;
+      max-width: 860px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      background: rgba(201,169,79,0.15);
+      border: 1px solid rgba(201,169,79,0.45);
+      border-radius: 2px;
+      padding: 0.35rem 0.85rem;
+      font-family: var(--f-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    h1.hero-title {
+      font-family: var(--f-sans);
+      font-size: clamp(2rem, 7vw, 4rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+    }
+
+    h1.hero-title .accent { color: var(--leaf); }
+
+    .hero-sub {
+      font-family: var(--f-body);
+      font-size: clamp(0.85rem, 2vw, 0.98rem);
+      font-weight: 300;
+      line-height: 1.7;
+      color: rgba(244,240,232,0.68);
+      max-width: 640px;
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      max-width: 580px;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 3px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(6px);
+    }
+
+    .stat-item {
+      flex: 1;
+      min-width: 110px;
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+    .stat-item:last-child { border-right: none; }
+
+    .stat-val {
+      font-family: var(--f-sans);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.01em;
+    }
+
+    .stat-lbl {
+      font-family: var(--f-sans);
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: rgba(244,240,232,0.38);
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      padding-bottom: 0.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      font-family: var(--f-sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.6rem 1.4rem;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.18s;
+      border: none;
+    }
+
+    .btn-primary { background: var(--moss); color: var(--white); }
+    .btn-primary:hover { background: var(--leaf); transform: translateY(-1px); }
+
+    .btn-outline {
+      background: transparent;
+      color: rgba(244,240,232,0.7);
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 1.4rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: rgba(255,255,255,0.3);
+      font-family: var(--f-sans);
+      font-size: 0.58rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .scroll-arrow {
+      width: 18px; height: 18px;
+      border-right: 1.5px solid rgba(255,255,255,0.3);
+      border-bottom: 1.5px solid rgba(255,255,255,0.3);
+      transform: rotate(45deg);
+      animation: scrollBounce 1.7s ease-in-out infinite;
+    }
+
+    @keyframes scrollBounce {
+      0%,100% { transform: rotate(45deg) translateY(0); opacity: 0.3; }
+      50%      { transform: rotate(45deg) translateY(5px); opacity: 0.65; }
+    }
+
+    /* ══════════════════════
+       PAGE 2 — TRAIL INFO
+    ══════════════════════ */
+    #page2 {
+      background: var(--cream);
+      padding: calc(52px + 3rem) clamp(1.5rem, 6vw, 4rem) 3.5rem;
+    }
+
+    .eyebrow {
+      font-family: var(--f-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--moss);
+      margin-bottom: 0.45rem;
+    }
+
+    h2.sec-title {
+      font-family: var(--f-sans);
+      font-size: clamp(1.4rem, 3.5vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--forest);
+      margin-bottom: 2rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 600px) { .cards-grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--white);
+      border-radius: 4px;
+      border-top: 3px solid var(--moss);
+      padding: 1.3rem 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04);
+    }
+
+    .card.full { grid-column: 1 / -1; }
+
+    .card-head {
+      font-family: var(--f-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--forest);
+      margin-bottom: 0.9rem;
+    }
+
+    .card ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .card ul li {
+      font-size: 0.94rem;
+      font-weight: 300;
+      line-height: 1.65;
+      color: #3a3a2e;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .card ul li::before {
+      content: '—';
+      color: var(--moss);
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .t-steps { display: flex; flex-direction: column; gap: 0.85rem; }
+
+    .t-step {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+
+    .t-icon {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .t-tube       { background: #E32017; color: white; }
+    .t-overground { background: #EE7C0E; color: white; }
+    .t-walk       { background: var(--moss); color: white; }
+
+    .t-text {
+      font-size: 0.94rem;
+      font-weight: 300;
+      line-height: 1.65;
+      color: #3a3a2e;
+      padding-top: 0.3rem;
+    }
+
+    .t-text strong { font-weight: 500; color: var(--dark); }
+
+    /* ══════════════════════
+       PAGE 3 — MAP
+    ══════════════════════ */
+    #page3 {
+      background: var(--dark);
+      display: flex;
+      flex-direction: column;
+      padding: calc(52px + 2rem) clamp(1.5rem, 6vw, 4rem) 2rem;
+      min-height: 100svh;
+    }
+
+    #page3 .eyebrow { color: var(--leaf); }
+    #page3 h2.sec-title { color: var(--white); margin-bottom: 1rem; }
+
+    /* Map top toolbar */
+    .map-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .scene-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .scene-btn {
+      font-family: var(--f-sans);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.5rem 1.05rem;
+      border-radius: 2px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: transparent;
+      color: rgba(255,255,255,0.45);
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .scene-btn:hover, .scene-btn.active {
+      background: var(--moss);
+      border-color: var(--moss);
+      color: var(--white);
+    }
+
+    /* Basemap toggle */
+    .basemap-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 2px;
+      padding: 0.3rem 0.4rem;
+    }
+
+    .basemap-opt {
+      font-family: var(--f-sans);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 0.32rem 0.7rem;
+      border-radius: 2px;
+      border: none;
+      background: transparent;
+      color: rgba(255,255,255,0.4);
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .basemap-opt.active {
+      background: rgba(255,255,255,0.15);
+      color: var(--white);
+    }
+
+    .token-notice {
+      background: rgba(201,169,79,0.09);
+      border: 1px solid rgba(201,169,79,0.35);
+      border-radius: 3px;
+      padding: 0.7rem 0.95rem;
+      font-family: var(--f-sans);
+      font-size: 0.76rem;
+      color: rgba(201,169,79,0.85);
+      margin-bottom: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .token-notice code {
+      font-family: var(--f-mono);
+      font-size: 0.85em;
+      background: rgba(201,169,79,0.15);
+      padding: 0.1em 0.3em;
+      border-radius: 2px;
+    }
+
+    /* Map wrapper — needed for overlay positioning */
+    .map-wrap {
+      position: relative;
+      width: 100%;
+      flex: 1;
+    }
+
+    #map {
+      width: 100%;
+      min-height: clamp(400px, 60svh, 620px);
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+
+    /* ── KM counter overlay ── */
+    #km-counter {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 10;
+      background: rgba(10,16,6,0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,215,0,0.35);
+      border-radius: 6px;
+      padding: 0.6rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      pointer-events: none;
+      min-width: 110px;
+    }
+
+    #km-counter .km-val {
+      font-family: var(--f-mono);
+      font-size: 1.7rem;
+      font-weight: 500;
+      color: #ffd700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    #km-counter .km-lbl {
+      font-family: var(--f-sans);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+    }
+
+    #km-counter .km-total {
+      font-family: var(--f-sans);
+      font-size: 0.92rem;
+      color: rgba(255,215,0,0.5);
+      margin-top: 0.15rem;
+    }
+
+    /* ── Play / Pause button overlay ── */
+    #play-btn {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: rgba(10,16,6,0.88);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255,215,0,0.5);
+      border-radius: 30px;
+      padding: 0.55rem 1.4rem 0.55rem 1rem;
+      font-family: var(--f-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #ffd700;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    #play-btn:hover {
+      background: rgba(255,215,0,0.12);
+      border-color: rgba(255,215,0,0.8);
+    }
+
+    #play-btn .play-icon {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: #ffd700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    #play-btn .play-icon svg { display: block; }
+
+    #play-btn:hover .play-icon { background: #ffe44d; }
+
+    /* Progress bar under map */
+    .anim-progress-wrap {
+      margin-top: 6px;
+      height: 3px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    #anim-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ffd700, #ffec6e);
+      border-radius: 2px;
+      transition: width 0.1s linear;
+    }
+
+    .map-footer {
+      margin-top: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    #map-caption {
+      font-family: var(--f-sans);
+      font-size: 1.0rem;
+      color: rgba(255,255,255,0.38);
+      font-style: italic;
+    }
+
+    .legend {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--f-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+    }
+
+    .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+    /* ══════════════════════
+       PAGE 4 — SIGN-UP
+    ══════════════════════ */
+    #page4 {
+      background: var(--forest);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(52px + 3rem) clamp(1.5rem, 6vw, 4rem) 3.5rem;
+    }
+
+    /* ══════════════════════
+       PAGE 4 — LUMA RSVP
+    ══════════════════════ */
+
+    /* Widen page4 to give Luma room */
+    #page4 {
+      background: var(--forest);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: calc(52px + 2.5rem) clamp(1.5rem, 6vw, 4rem) 3rem;
+    }
+
+    .luma-wrap {
+      width: 100%;
+      max-width: 720px;
+    }
+
+    #page4 .eyebrow { color: var(--gold); }
+    #page4 h2.sec-title { color: var(--white); margin-bottom: 0.4rem; }
+
+    .luma-lead {
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: rgba(244,240,232,0.58);
+      line-height: 1.7;
+      margin-bottom: 1.6rem;
+      max-width: 520px;
+    }
+
+    /* Luma embed container */
+    .luma-embed-box {
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .btn-luma:hover { background: #d9b85e; transform: translateY(-1px); }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark);
+      text-align: center;
+      padding: 1.2rem;
+      font-family: var(--f-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.18);
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Epping Forest · May 2026</span>
+  <ul class="nav-links">
+    <li><a href="#page1">Overview</a></li>
+    <li><a href="#page2">Trail Info</a></li>
+    <li><a href="#page3">Route Map</a></li>
+    <li><a href="#page4">Join Us</a></li>
+  </ul>
+</nav>
+
+<!-- ════════ PAGE 1 — HERO ════════ -->
+<section id="page1">
+  <div class="hero-bg"></div>
+  <div class="hero-mask"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">09 May 2026 &nbsp;·&nbsp; Saturday </div>
+
+    <h1 class="hero-title">
+      Epping Forest<br>
+      <span class="accent">Main Path &amp;<br>Green Ride Circular</span>
+    </h1>
+
+    <p class="hero-sub">
+      A full-day loop through ancient pollarded woodland, open heath, and historic viewpoints — starting directly from Chingford Station on the London Overground.
+    </p>
+
+    <div class="stats-bar">
+      <div class="stat-item">
+        <span class="stat-val">20.4 km</span>
+        <span class="stat-lbl">Distance</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-val">395 m</span>
+        <span class="stat-lbl">Elevation</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-val">5–5.5 hr</span>
+        <span class="stat-lbl">Est. Time</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-val">Moderate</span>
+        <span class="stat-lbl">Difficulty</span>
+      </div>
+    </div>
+
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#page4">Sign Up to Join</a>
+      <a class="btn btn-outline" href="#page3">View Route Map</a>
+      <a class="btn btn-outline" href="https://www.alltrails.com/trail/england/essex/epping-forest-main-path-and-green-ride-circular/photos" target="_blank" rel="noopener">View Photos ↗</a>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <div class="scroll-arrow"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ════════ PAGE 2 — TRAIL INFO ════════ -->
+<section id="page2">
+  <div class="eyebrow">Trail Details</div>
+  <h2 class="sec-title">What can I look forward to? </h2>
+
+  <div class="cards-grid">
+
+    <div class="card">
+      <div class="card-head">🌿 On the Trail</div>
+      <ul>
+        <li>Ancient pollarded beech and oak woodland</li>
+        <li>Open heath and the historic Green Ride bridleway</li>
+        <li>Queen Elizabeth's Hunting Lodge at the start</li>
+        <li>Wellington Hill — highest point with forest views</li>
+        <li>Kings Oak Pub &amp; Field Centre at High Beach mid-route</li>
+        <li>Time-Out with best pals from UCL CASA</li>
+        <li>Customisable routes (can be shorter!) depending on time and weather conditions</li>
+        <li>Possibly muddy sections after rain, trail shoes recommended</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head">🎒 What to Bring</div>
+      <ul>
+        <li>Sturdy walking or trail shoes</li>
+        <li>Water — at least 2 litres</li>
+        <li>Packed lunch (limited shops on route)</li>
+        <li>Snacks and Chocolates</li>
+        <li>Light waterproof layer</li>
+        <li>Sunglasses and cap</li>
+        <li>Oyster card / contactless for travel</li>
+      </ul>
+    </div>
+
+    <div class="card full">
+      <div class="card-head">🚉 How do I Get There</div>
+      <div class="t-steps">
+
+        <div class="t-step">
+          <div class="t-icon t-tube">🚇</div>
+          <div class="t-text">
+            <strong>Step 1 —</strong> Take the Victoria line to <strong>Walthamstow Central</strong>, or the Central line to <strong>Liverpool Street</strong>.
+          </div>
+        </div>
+
+        <div class="t-step">
+          <div class="t-icon t-overground">🚂</div>
+          <div class="t-text">
+            <strong>Step 2 —</strong> Board the <strong>London Overground Weaver line</strong> from Walthamstow Central or Liverpool Street towards <strong>Chingford</strong>. Journey approx. 25 minutes.
+          </div>
+        </div>
+
+        <div class="t-step">
+          <div class="t-icon t-walk">🚶</div>
+          <div class="t-text">
+            <strong>Step 3 —</strong> Walk ~10 minutes from <strong>Chingford Station</strong> along Station Road to the trail start near the car park by Chingford Golf Club. Queen Elizabeth's Hunting Lodge marks the forest edge.
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════ PAGE 3 — MAP ════════ -->
+<section id="page3">
+  <div class="eyebrow">Interactive Route</div>
+  <h2 class="sec-title">Detailed Trail Map</h2>
+
+
+  <!-- Toolbar: scene buttons + basemap toggle -->
+  <div class="map-toolbar">
+    <div class="scene-controls">
+      <button class="scene-btn active" onclick="showScene(0,this)"> Getting There</button>
+      <button class="scene-btn" onclick="showScene(1,this)"> Full Route</button>
+      <button class="scene-btn" onclick="showScene(2,this)"> After the Hike</button>
+    </div>
+    <div class="basemap-toggle">
+      <button class="basemap-opt active" id="bm-outdoors" onclick="setBasemap('outdoors',this)">🗺 Outdoors</button>
+      <button class="basemap-opt" id="bm-satellite" onclick="setBasemap('satellite',this)">🛰 Satellite</button>
+    </div>
+  </div>
+
+  <!-- Map + overlays -->
+  <div class="map-wrap">
+    <div id="map"></div>
+
+    <!-- KM counter -->
+    <div id="km-counter" style="display:none;">
+      <span class="km-val" id="km-val">0.0</span>
+      <span class="km-lbl">km covered</span>
+      <span class="km-total" id="km-total">of 20.4 km</span>
+    </div>
+
+    <!-- Play / Pause button — only shown on "Full Route" scene -->
+    <button id="play-btn" style="display:none;" onclick="toggleAnimation()">
+      <span class="play-icon" id="play-icon">
+        <!-- Play triangle -->
+        <svg id="icon-play" width="12" height="14" viewBox="0 0 12 14" fill="none">
+          <path d="M1 1l10 6-10 6V1z" fill="#111a0d"/>
+        </svg>
+        <!-- Pause bars -->
+        <svg id="icon-pause" width="12" height="14" viewBox="0 0 12 14" fill="none" style="display:none;">
+          <rect x="1" y="1" width="3.5" height="12" rx="1" fill="#111a0d"/>
+          <rect x="7.5" y="1" width="3.5" height="12" rx="1" fill="#111a0d"/>
+        </svg>
+      </span>
+      <span id="play-label">Animate Route</span>
+    </button>
+  </div>
+
+  <!-- Thin progress bar -->
+  <div class="anim-progress-wrap">
+    <div id="anim-progress-bar"></div>
+  </div>
+
+  <div class="map-footer">
+    <p id="map-caption">Walk from Chingford Station (~10 min) to the trail start near Chingford Golf Club.</p>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#E32017"></div>Station</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#ffd700"></div>Trail</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#c9a94f"></div>Pub / Food</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ PAGE 4 — LUMA RSVP ════════ -->
+<section id="page4">
+  <div class="luma-wrap">
+    <div class="eyebrow">Come Join Us</div>
+    <h2 class="sec-title">RSVP for the Hike</h2>
+    <p class="luma-lead">
+      RSVP below to secure your spot — you'll see everyone else who's coming, get automatic reminders, and receive all the details as the date approaches.
+      <br> +1s are welcome too! 
+    </p>
+
+    <div class="luma-embed-box">
+          <iframe
+      src="https://luma.com/embed/event/evt-rViDcqelc1vC2dR/simple"
+      width="600"
+      height="450"
+      frameborder="0"
+      style="border: 1px solid #bfcbda88; border-radius: 4px;"
+      allow="fullscreen; payment"
+      aria-hidden="false"
+      tabindex="0"
+    ></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  Epping Forest Main Path &amp; Green Ride Circular &nbsp;·&nbsp; 12.7 mi &nbsp;·&nbsp; Moderate &nbsp;·&nbsp; May 2026
+</footer>
+
+<script>
+  // ── REPLACE with your Mapbox public token ──
+  mapboxgl.accessToken = 'pk.eyJ1IjoidGVlY2hpbm1pbmJlbiIsImEiOiJjbWtmcTJldHgwMWg2M2lzYnV2cnUzN2twIn0.6iawA9W8OLSwrcV_ZHG41g';
+
+  // ── Turf-lite: Haversine distance between two [lng,lat] points in km ──
+  function haversineKm(a, b) {
+    const R = 6371;
+    const dLat = (b[1]-a[1]) * Math.PI/180;
+    const dLon = (b[0]-a[0]) * Math.PI/180;
+    const sin2 = Math.sin(dLat/2)**2 + Math.cos(a[1]*Math.PI/180)*Math.cos(b[1]*Math.PI/180)*Math.sin(dLon/2)**2;
+    return R * 2 * Math.asin(Math.sqrt(sin2));
+  }
+
+  // ── Real AllTrails GPS coordinates ──
+  const routeCoords = [[0.01307,51.63593],[0.01393,51.63605],[0.01382,51.63651],[0.0137,51.63697],[0.01359,51.63743],[0.01393,51.63755],[0.01485,51.63768],[0.01749,51.63847],[0.02243,51.64003],[0.02276,51.64011],[0.02306,51.64036],[0.02312,51.64042],[0.02384,51.6407],[0.02424,51.64083],[0.02452,51.64098],[0.02459,51.64124],[0.02473,51.64166],[0.02482,51.64185],[0.02495,51.64213],[0.02503,51.64234],[0.02509,51.64265],[0.02508,51.64291],[0.02503,51.64317],[0.02497,51.64342],[0.025,51.64355],[0.02528,51.64377],[0.02548,51.64401],[0.02581,51.64434],[0.02605,51.64468],[0.02655,51.64517],[0.02677,51.64551],[0.02701,51.64577],[0.02716,51.64597],[0.02725,51.64622],[0.02732,51.64655],[0.02741,51.6469],[0.02766,51.6472],[0.02789,51.64746],[0.02803,51.64766],[0.02815,51.64787],[0.02827,51.64805],[0.02834,51.64847],[0.02838,51.64884],[0.02843,51.64913],[0.02849,51.64945],[0.02871,51.64997],[0.02889,51.65035],[0.02914,51.65074],[0.0294,51.65109],[0.02939,51.65153],[0.02958,51.65167],[0.02993,51.65181],[0.03036,51.65198],[0.03094,51.65228],[0.03067,51.65248],[0.03038,51.65264],[0.02967,51.65322],[0.03026,51.65334],[0.03076,51.65356],[0.03135,51.65384],[0.03157,51.65433],[0.03177,51.6545],[0.03194,51.65469],[0.03217,51.65481],[0.03228,51.65498],[0.03233,51.65539],[0.03221,51.65556],[0.03201,51.6557],[0.03193,51.65603],[0.03228,51.65631],[0.03254,51.6564],[0.03292,51.65642],[0.03269,51.65686],[0.03242,51.65703],[0.03255,51.65729],[0.03275,51.65761],[0.03282,51.65799],[0.03283,51.65813],[0.03277,51.6583],[0.03284,51.65852],[0.03287,51.65862],[0.03289,51.65888],[0.03274,51.65903],[0.03271,51.6592],[0.03286,51.65945],[0.03315,51.65974],[0.03323,51.66005],[0.03339,51.66035],[0.03386,51.66049],[0.03434,51.66051],[0.03458,51.66068],[0.03486,51.66094],[0.03501,51.66113],[0.03526,51.66129],[0.03525,51.66142],[0.03498,51.66177],[0.03494,51.66236],[0.03487,51.66252],[0.03472,51.66285],[0.03512,51.66299],[0.03557,51.66314],[0.03594,51.66354],[0.03624,51.66387],[0.03658,51.66405],[0.03671,51.66433],[0.03694,51.66449],[0.03734,51.66476],[0.03791,51.66472],[0.03861,51.66455],[0.03933,51.66441],[0.03995,51.66468],[0.04034,51.66525],[0.04075,51.66545],[0.04116,51.66568],[0.04137,51.66583],[0.04143,51.66596],[0.04085,51.66615],[0.04069,51.66638],[0.04095,51.66679],[0.04139,51.66745],[0.04178,51.66759],[0.04238,51.66775],[0.04283,51.66802],[0.04357,51.66838],[0.04414,51.66901],[0.04424,51.66941],[0.04431,51.66962],[0.04434,51.67],[0.04454,51.67088],[0.04477,51.67123],[0.0451,51.67143],[0.04561,51.67149],[0.04659,51.67179],[0.047,51.67192],[0.04727,51.67215],[0.0476,51.67251],[0.048,51.67293],[0.04872,51.6735],[0.04904,51.67385],[0.04941,51.67417],[0.05049,51.67429],[0.05086,51.67428],[0.05159,51.67424],[0.052,51.67455],[0.05254,51.67486],[0.05303,51.67517],[0.05323,51.67552],[0.05335,51.67584],[0.05378,51.67601],[0.0541,51.67595],[0.05454,51.67582],[0.05564,51.67566],[0.05619,51.67583],[0.05647,51.67606],[0.05693,51.67627],[0.05769,51.67658],[0.05824,51.67683],[0.05862,51.67687],[0.05908,51.6767],[0.06018,51.67619],[0.06075,51.6759],[0.06127,51.67562],[0.06156,51.67571],[0.062,51.67626],[0.0625,51.67665],[0.06275,51.67705],[0.06322,51.67723],[0.06399,51.67763],[0.0647,51.67819],[0.06524,51.67845],[0.06641,51.67885],[0.06679,51.67899],[0.06762,51.67904],[0.06874,51.67912],[0.0698,51.67952],[0.07042,51.67989],[0.07124,51.68043],[0.0715,51.68062],[0.07196,51.68086],[0.07228,51.68073],[0.07301,51.6805],[0.0735,51.68014],[0.07402,51.67954],[0.07479,51.67922],[0.07444,51.67973],[0.07413,51.68035],[0.07419,51.68109],[0.07452,51.68147],[0.07501,51.68205],[0.07549,51.68251],[0.07622,51.68318],[0.07675,51.68352],[0.07773,51.68404],[0.07888,51.6844],[0.08003,51.6848],[0.08069,51.68517],[0.08181,51.68563],[0.08313,51.68607],[0.08429,51.68616],[0.0858,51.68651],[0.0861,51.68662],[0.08711,51.68736],[0.08829,51.688],[0.08925,51.68847],[0.09051,51.68919],[0.09194,51.68907],[0.0932,51.68908],[0.09399,51.68878],[0.09304,51.68776],[0.09246,51.68709],[0.09155,51.68624],[0.09078,51.68559],[0.09,51.68491],[0.08952,51.68447],[0.08883,51.684],[0.08808,51.68356],[0.08746,51.68338],[0.08543,51.68298],[0.08359,51.68277],[0.08138,51.68258],[0.07887,51.68201],[0.07662,51.68135],[0.07572,51.68096],[0.07527,51.68056],[0.07516,51.68014],[0.07495,51.67819],[0.07433,51.67631],[0.07376,51.67575],[0.07237,51.67358],[0.07221,51.67263],[0.07197,51.6716],[0.07193,51.67086],[0.07142,51.67049],[0.07094,51.67023],[0.06986,51.67026],[0.0692,51.67007],[0.06817,51.66937],[0.06738,51.66886],[0.06655,51.66833],[0.06543,51.66824],[0.06498,51.66802],[0.06419,51.66785],[0.06337,51.66693],[0.06116,51.66582],[0.06008,51.66459],[0.05927,51.66294],[0.059,51.66234],[0.05847,51.66213],[0.05682,51.66251],[0.0558,51.66271],[0.05448,51.66258],[0.05365,51.66192],[0.05325,51.66124],[0.05307,51.66033],[0.05277,51.65957],[0.05274,51.65855],[0.05206,51.65788],[0.05181,51.65736],[0.05159,51.65649],[0.05083,51.6551],[0.0499,51.65399],[0.04942,51.65352],[0.04871,51.65282],[0.048,51.65242],[0.04682,51.652],[0.04529,51.65176],[0.04452,51.65139],[0.04385,51.6511],[0.04324,51.65046],[0.04243,51.64946],[0.04187,51.64885],[0.04142,51.64822],[0.04095,51.64757],[0.03947,51.64752],[0.03865,51.64762],[0.03814,51.64807],[0.03738,51.64807],[0.03652,51.6481],[0.03597,51.64845],[0.0357,51.64866],[0.03484,51.64886],[0.03443,51.64911],[0.03386,51.64904],[0.03321,51.64876],[0.03298,51.64836],[0.03269,51.6477],[0.03221,51.64724],[0.03156,51.64642],[0.03107,51.64589],[0.03049,51.64521],[0.03002,51.6447],[0.02958,51.64418],[0.02867,51.64312],[0.02827,51.64264],[0.02868,51.64225],[0.02974,51.64228],[0.0308,51.64229],[0.03176,51.64235],[0.0317,51.64194],[0.03081,51.64129],[0.03001,51.64068],[0.02973,51.64031],[0.02938,51.63969],[0.02921,51.63918],[0.02899,51.63865],[0.02859,51.63771],[0.02833,51.63728],[0.02782,51.6372],[0.02766,51.63732],[0.02735,51.63755],[0.02698,51.63762],[0.02612,51.63767],[0.02543,51.63765],[0.02465,51.63718],[0.02363,51.63667],[0.02285,51.63633],[0.0223,51.63615],[0.02162,51.63586],[0.02066,51.63534],[0.02032,51.63512],[0.01963,51.63494],[0.01914,51.63477],[0.01869,51.6347],[0.0184,51.63483],[0.01783,51.63498],[0.01724,51.635],[0.01675,51.63503],[0.01624,51.63518],[0.01526,51.63544],[0.01467,51.63526],[0.01399,51.63522],[0.01392,51.63559],[0.01307,51.63593]];
+
+  // Pre-compute cumulative distances for km counter
+  const cumDist = [0];
+  for (let i = 1; i < routeCoords.length; i++) {
+    cumDist.push(cumDist[i-1] + haversineKm(routeCoords[i-1], routeCoords[i]));
+  }
+  const TOTAL_KM = cumDist[cumDist.length - 1];
+
+  // ── Key coordinates ──
+  const CHINGFORD_STATION = [0.009897, 51.633085];  // corrected
+  const TRAIL_START       = [0.01307, 51.63593];
+  const KINGS_OAK         = [0.0399113, 51.6641709];
+  const FIELD_CENTRE      = [0.0413918, 51.6636651];
+  const KINGS_HEAD_PUB    = [-0.00475, 51.63206];   // dinner location
+
+  const stationWalk = {
+    type: 'Feature',
+    geometry: {
+      type: 'LineString',
+      coordinates: [
+        CHINGFORD_STATION,
+        [0.009897, 51.6335],
+        [0.0095, 51.6345],
+        [0.0098, 51.6352],
+        [0.0110, 51.6356],
+        TRAIL_START
+      ]
+    }
+  };
+
+  // Bearing between two [lng,lat] points (degrees)
+  function bearing(a, b) {
+    const dLon = (b[0]-a[0]) * Math.PI/180;
+    const lat1 = a[1] * Math.PI/180;
+    const lat2 = b[1] * Math.PI/180;
+    const y = Math.sin(dLon) * Math.cos(lat2);
+    const x = Math.cos(lat1)*Math.sin(lat2) - Math.sin(lat1)*Math.cos(lat2)*Math.cos(dLon);
+    return (Math.atan2(y, x) * 180/Math.PI + 360) % 360;
+  }
+
+  // Scenes
+  const scenes = [
+    {
+      center: [-0.0, 51.634],
+      zoom: 14,
+      bearing: 0,
+      pitch: 0,
+      caption: ' Walk from Chingford Station (~10 min) to the trail start near Chingford Golf Club.'
+    },
+    {
+      center: [0.053, 51.658],
+      zoom: 11.5,
+      bearing: -8,
+      pitch: 50,
+      caption: ' The full 20.4 km loop through ancient Epping Forest. Press ▶ to animate the route.'
+    },
+    {
+      center: [-0.00475, 51.6330],
+      zoom: 15,
+      bearing: 0,
+      pitch: 20,
+      caption: " King's Head Hill Pub — perfect dinner spot after the hike, just minutes from Chingford Station."
+    }
+  ];
+
+  // ── Basemap styles ──
+  const STYLES = {
+    outdoors:  'mapbox://styles/mapbox/outdoors-v12',
+    satellite: 'mapbox://styles/mapbox/satellite-streets-v12'
+  };
+  let currentStyle = 'outdoors';
+
+  // ── Animation state ──
+  let animFrame = null;
+  let animPlaying = false;
+  let animProgress = 0;        // 0 → 1
+  const ANIM_DURATION = 30000; // 90 s for 20 km
+  let animStartTime = null;
+  let animStartProgress = 0;
+
+  let map, mapLoaded = false, pendingScene = null;
+  let currentScene = 0;
+
+  try {
+    map = new mapboxgl.Map({
+      container: 'map',
+      style: STYLES.outdoors,
+      center: scenes[0].center,
+      zoom: scenes[0].zoom,
+      attributionControl: true
+    });
+
+    map.addControl(new mapboxgl.NavigationControl({ showCompass: true }), 'top-right');
+
+    // ── Marker helper ──
+    function mkMarker(emoji, bg) {
+      const el = document.createElement('div');
+      el.style.cssText = `background:${bg};color:#fff;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 2px 8px rgba(0,0,0,0.45);border:2px solid #fff;`;
+      el.textContent = emoji;
+      return el;
+    }
+
+    // ── Add all layers + markers after load ──
+    function addLayersAndMarkers() {
+      // Station walk (dashed red)
+      if (!map.getSource('walk')) {
+        map.addSource('walk', { type: 'geojson', data: stationWalk });
+      }
+      if (!map.getLayer('walk-line')) {
+        map.addLayer({ id: 'walk-line', type: 'line', source: 'walk',
+          layout: { 'line-join': 'round', 'line-cap': 'round' },
+          paint: { 'line-color': '#E32017', 'line-width': 2.5, 'line-dasharray': [2,2], 'line-opacity': 0.75 }
+        });
+      }
+
+      // Full route — solid yellow, always visible as base (animation draws over the top)
+      if (!map.getSource('route-ghost')) {
+        map.addSource('route-ghost', { type: 'geojson', data: { type:'Feature', geometry:{ type:'LineString', coordinates: routeCoords }, properties:{} } });
+      }
+      if (!map.getLayer('route-ghost-casing')) {
+        map.addLayer({ id: 'route-ghost-casing', type: 'line', source: 'route-ghost',
+          layout: { 'line-join': 'round', 'line-cap': 'round' },
+          paint: { 'line-color': '#b8860b', 'line-width': 7, 'line-opacity': 0.35 }
+        });
+      }
+      if (!map.getLayer('route-ghost')) {
+        map.addLayer({ id: 'route-ghost', type: 'line', source: 'route-ghost',
+          layout: { 'line-join': 'round', 'line-cap': 'round' },
+          paint: { 'line-color': '#ffd700', 'line-width': 4, 'line-opacity': 0.85 }
+        });
+      }
+
+      // Animated revealed route (yellow, grows from start)
+      if (!map.getSource('route-anim')) {
+        map.addSource('route-anim', { type: 'geojson', data: { type:'Feature', geometry:{ type:'LineString', coordinates: [routeCoords[0]] }, properties:{} } });
+      }
+      if (!map.getLayer('route-anim-casing')) {
+        map.addLayer({ id: 'route-anim-casing', type: 'line', source: 'route-anim',
+          layout: { 'line-join': 'round', 'line-cap': 'round' },
+          paint: { 'line-color': '#b8860b', 'line-width': 7, 'line-opacity': 0.5 }
+        });
+      }
+      if (!map.getLayer('route-anim-line')) {
+        map.addLayer({ id: 'route-anim-line', type: 'line', source: 'route-anim',
+          layout: { 'line-join': 'round', 'line-cap': 'round' },
+          paint: { 'line-color': '#ffd700', 'line-width': 4, 'line-opacity': 1 }
+        });
+      }
+
+      // Lead dot (yellow pulsing head of animation)
+      if (!map.getSource('lead-dot')) {
+        map.addSource('lead-dot', { type: 'geojson', data: { type:'Feature', geometry:{ type:'Point', coordinates: routeCoords[0] }, properties:{} } });
+      }
+      if (!map.getLayer('lead-dot-outer')) {
+        map.addLayer({ id: 'lead-dot-outer', type: 'circle', source: 'lead-dot',
+          paint: { 'circle-radius': 9, 'circle-color': '#ffd700', 'circle-opacity': 0.3, 'circle-stroke-width': 0 }
+        });
+      }
+      if (!map.getLayer('lead-dot-inner')) {
+        map.addLayer({ id: 'lead-dot-inner', type: 'circle', source: 'lead-dot',
+          paint: { 'circle-radius': 5, 'circle-color': '#ffd700', 'circle-opacity': 1, 'circle-stroke-width': 1.5, 'circle-stroke-color': '#fff' }
+        });
+      }
+    }
+
+    map.on('load', () => {
+      mapLoaded = true;
+      addLayersAndMarkers();
+
+      // Static markers
+      new mapboxgl.Marker({ element: mkMarker('🚉','#E32017') })
+        .setLngLat(CHINGFORD_STATION)
+        .setPopup(new mapboxgl.Popup({offset:20}).setHTML('<strong>Chingford Station</strong><br>London Overground · Weaver Line'))
+        .addTo(map);
+
+      new mapboxgl.Marker({ element: mkMarker('🌲','#3d6b27') })
+        .setLngLat(TRAIL_START)
+        .setPopup(new mapboxgl.Popup({offset:20}).setHTML('<strong>Trail Start</strong><br>Near Chingford Golf Club'))
+        .addTo(map);
+
+      new mapboxgl.Marker({ element: mkMarker('🍺','#c9a94f') })
+        .setLngLat(KINGS_OAK)
+        .setPopup(new mapboxgl.Popup({offset:20}).setHTML("<strong>King's Oak Pub</strong><br>Mid-route refreshments at High Beach"))
+        .addTo(map);
+
+      new mapboxgl.Marker({ element: mkMarker('🏕','#7a5c3a') })
+        .setLngLat(FIELD_CENTRE)
+        .setPopup(new mapboxgl.Popup({offset:20}).setHTML('<strong>Epping Forest Field Centre</strong><br>Information &amp; café'))
+        .addTo(map);
+
+      new mapboxgl.Marker({ element: mkMarker('🍽','#c0392b') })
+        .setLngLat(KINGS_HEAD_PUB)
+        .setPopup(new mapboxgl.Popup({offset:20}).setHTML("<strong>King's Head Hill</strong><br>Dinner after the hike · Chingford"))
+        .addTo(map);
+
+      if (pendingScene !== null) { flyToScene(pendingScene); pendingScene = null; }
+    });
+
+    // Re-add layers after style swap
+    map.on('style.load', () => {
+      addLayersAndMarkers();
+      // Restore animation progress if it was running
+      if (animProgress > 0) updateAnimFrame(animProgress);
+    });
+
+  } catch(e) {
+    document.getElementById('map').innerHTML =
+      '<div style="display:flex;align-items:center;justify-content:center;height:100%;background:#1a1f17;color:#8fa898;font-size:0.85rem;padding:2rem;text-align:center;"><p>⚠️ Map could not load. Please add a valid Mapbox access token.</p></div>';
+  }
+
+  // ── Get interpolated coord at fractional index t (0–1 along routeCoords) ──
+  function coordAtProgress(t) {
+    const targetDist = t * TOTAL_KM;
+    // Binary search
+    let lo = 0, hi = cumDist.length - 1;
+    while (lo < hi - 1) {
+      const mid = (lo + hi) >> 1;
+      if (cumDist[mid] <= targetDist) lo = mid; else hi = mid;
+    }
+    const segFrac = (targetDist - cumDist[lo]) / (cumDist[hi] - cumDist[lo] || 1);
+    const a = routeCoords[lo], b = routeCoords[hi];
+    return [a[0] + (b[0]-a[0])*segFrac, a[1] + (b[1]-a[1])*segFrac];
+  }
+
+  // ── Build revealed slice of route up to progress t ──
+  function sliceRoute(t) {
+    const targetDist = t * TOTAL_KM;
+    let lo = 0, hi = cumDist.length - 1;
+    while (lo < hi - 1) {
+      const mid = (lo + hi) >> 1;
+      if (cumDist[mid] <= targetDist) lo = mid; else hi = mid;
+    }
+    const segFrac = (targetDist - cumDist[lo]) / (cumDist[hi] - cumDist[lo] || 1);
+    const a = routeCoords[lo], b = routeCoords[hi];
+    const interpolated = [a[0]+(b[0]-a[0])*segFrac, a[1]+(b[1]-a[1])*segFrac];
+    return [...routeCoords.slice(0, lo+1), interpolated];
+  }
+
+  // ── Update map sources at given progress (0–1) ──
+  function updateAnimFrame(t) {
+    if (!map || !mapLoaded) return;
+    const coords = sliceRoute(t);
+    const lead = coords[coords.length - 1];
+
+    // Update route source
+    try {
+      map.getSource('route-anim')?.setData({ type:'Feature', geometry:{ type:'LineString', coordinates: coords }, properties:{} });
+      map.getSource('lead-dot')?.setData({ type:'Feature', geometry:{ type:'Point', coordinates: lead }, properties:{} });
+    } catch(e) {}
+
+    // KM counter
+    const km = (t * TOTAL_KM).toFixed(1);
+    document.getElementById('km-val').textContent = km;
+    document.getElementById('anim-progress-bar').style.width = (t * 100) + '%';
+
+    // Smooth cinematic camera — track along route with gentle bearing shift
+    const lookAheadIdx = Math.min(Math.floor(t * routeCoords.length) + 8, routeCoords.length - 1);
+    const lookAheadCoord = routeCoords[lookAheadIdx];
+    const br = bearing(lead, lookAheadCoord);
+
+    map.easeTo({
+      center: lead,
+      bearing: br,
+      pitch: 60,
+      zoom: 14,
+      duration: 200,
+      easing: x => x
+    });
+  }
+
+  // ── Animation tick ──
+  function animTick(ts) {
+    if (!animPlaying) return;
+    if (!animStartTime) { animStartTime = ts; animStartProgress = animProgress; }
+
+    const elapsed = ts - animStartTime;
+    const remainingFrac = 1 - animStartProgress;
+    const t = Math.min(animStartProgress + (elapsed / ANIM_DURATION) * remainingFrac * (TOTAL_KM / (TOTAL_KM * remainingFrac || 1)), 1);
+    animProgress = Math.min(animStartProgress + elapsed / ANIM_DURATION, 1);
+
+    updateAnimFrame(animProgress);
+
+    if (animProgress >= 1) {
+      stopAnimation(true);
+      return;
+    }
+    animFrame = requestAnimationFrame(animTick);
+  }
+
+  function startAnimation() {
+    if (!mapLoaded) return;
+    // Reset to start if finished
+    if (animProgress >= 1) { animProgress = 0; updateAnimFrame(0); }
+    animPlaying = true;
+    animStartTime = null;
+    animStartProgress = animProgress;
+    document.getElementById('icon-play').style.display = 'none';
+    document.getElementById('icon-pause').style.display = 'block';
+    document.getElementById('play-label').textContent = 'Pause';
+    document.getElementById('km-counter').style.display = 'flex';
+    // Dim base route so animated line stands out
+    try {
+      map.setPaintProperty('route-ghost', 'line-opacity', 0.2);
+      map.setPaintProperty('route-ghost-casing', 'line-opacity', 0.1);
+    } catch(e) {}
+    animFrame = requestAnimationFrame(animTick);
+  }
+
+  function stopAnimation(finished) {
+    animPlaying = false;
+    if (animFrame) { cancelAnimationFrame(animFrame); animFrame = null; }
+    animStartTime = null;
+    document.getElementById('icon-play').style.display = 'block';
+    document.getElementById('icon-pause').style.display = 'none';
+    document.getElementById('play-label').textContent = finished ? 'Replay Route' : 'Animate Route';
+    // Restore full base route opacity
+    try {
+      map.setPaintProperty('route-ghost', 'line-opacity', 0.85);
+      map.setPaintProperty('route-ghost-casing', 'line-opacity', 0.35);
+    } catch(e) {}
+    if (finished) {
+      // Zoom back out to show full route
+      map.flyTo({ center: scenes[1].center, zoom: scenes[1].zoom, bearing: scenes[1].bearing, pitch: scenes[1].pitch, duration: 2000 });
+    }
+  }
+
+  window.toggleAnimation = function() {
+    if (animPlaying) stopAnimation(false); else startAnimation();
+  };
+
+  // ── Scene navigation ──
+  function flyToScene(i) {
+    if (!map) return;
+    currentScene = i;
+    stopAnimation(false);
+
+    // Show/hide play button and km counter
+    const isRoute = (i === 1);
+    document.getElementById('play-btn').style.display = isRoute ? 'flex' : 'none';
+    if (!isRoute) {
+      document.getElementById('km-counter').style.display = 'none';
+      animProgress = 0;
+      if (mapLoaded) {
+        try {
+          map.getSource('route-anim')?.setData({ type:'Feature', geometry:{ type:'LineString', coordinates:[routeCoords[0]] }, properties:{} });
+          map.getSource('lead-dot')?.setData({ type:'Feature', geometry:{ type:'Point', coordinates: routeCoords[0] }, properties:{} });
+        } catch(e) {}
+      }
+      document.getElementById('anim-progress-bar').style.width = '0%';
+      document.getElementById('play-label').textContent = 'Animate Route';
+    }
+
+    const s = scenes[i];
+    map.flyTo({ center: s.center, zoom: s.zoom, bearing: s.bearing, pitch: s.pitch, duration: 2500, essential: true });
+    document.getElementById('map-caption').textContent = s.caption;
+  }
+
+  window.showScene = function(i, btn) {
+    document.querySelectorAll('.scene-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    mapLoaded ? flyToScene(i) : (pendingScene = i);
+  };
+
+  // ── Basemap toggle ──
+  window.setBasemap = function(style, btn) {
+    if (style === currentStyle) return;
+    currentStyle = style;
+    document.querySelectorAll('.basemap-opt').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const wasPlaying = animPlaying;
+    if (wasPlaying) stopAnimation(false);
+    map.setStyle(STYLES[style]);
+    // Layers re-added via style.load event above
+  };
+
+  // ── Form submit ──
+  window.submitForm = function() {
+    const fname   = document.getElementById('fname').value.trim();
+    const email   = document.getElementById('email').value.trim();
+    const date    = document.getElementById('date-pref').value;
+    const consent = document.getElementById('consent').checked;
+    if (!fname)                       return alert('Please enter your first name.');
+    if (!email || !email.includes('@')) return alert('Please enter a valid email address.');
+    if (!date)                        return alert('Please select a preferred date.');
+    if (!consent)                     return alert('Please tick the consent checkbox to continue.');
+    document.getElementById('signup-form').style.display = 'none';
+    document.getElementById('success-msg').style.display = 'block';
+  };
+</script>
+
+</body>
+</html>
